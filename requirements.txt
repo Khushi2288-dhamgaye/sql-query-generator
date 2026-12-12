@@ -1,0 +1,11 @@
+﻿streamlit
+click
+pandas
+requests
+numpy
+scipy
+plotly
+openpyxl
+python-dotenv
+scikit-learn
+xgboost

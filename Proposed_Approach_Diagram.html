@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Proposed Approach Methodology Diagram</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+    .phase-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      transition: all 0.2s ease-in-out;
+    }
+    .phase-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+    .arrow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-weight: bold;
+      font-size: 20px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff !important; p: 0 !important; }
+      .phase-card { shadow: none !important; border-width: 1px !important; }
+    }
+  </style>
+</head>
+<body class="p-6">
+  <div class="max-w-6xl mx-auto space-y-6">
+    
+    <!-- Title & Download Toolbar Header -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">Proposed Methodology & Workflow</span>
+        <h1 class="text-2xl font-bold text-slate-800 mt-1">Proposed Multi-LLM Text-to-SQL Approach</h1>
+        <p class="text-sm text-slate-600">End-to-End Pipeline: Context Mining ➔ Prompt Synthesis ➔ Dual-Pass Validation ➔ Confidence Scoring ➔ Execution & Visual Feedback</p>
+      </div>
+      
+      <!-- Download Controls -->
+      <div class="flex items-center gap-3 no-print">
+        <button onclick="downloadHTML()" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Download HTML
+        </button>
+        <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Save as PDF / Print
+        </button>
+      </div>
+    </div>
+
+    <!-- Phase 1: Context & Schema Mining -->
+    <div class="phase-card border-2 border-blue-300 bg-gradient-to-r from-blue-50/70 to-sky-50/70 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center">1</span>
+          <h2 class="text-base font-bold text-blue-900">Phase 1: Input Analysis & Schema-Context Mining</h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 bg-blue-100 text-blue-800 rounded-lg font-medium border border-blue-200">Context Mining Stage</span>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+          <div class="font-bold text-blue-800 mb-1">Natural Language Query</div>
+          <p class="text-slate-600">Accepts plain English input with multi-turn query context support.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+          <div class="font-bold text-blue-800 mb-1">PRAGMA Schema Extractor</div>
+          <p class="text-slate-600">Extracts columns, types, primary keys, and foreign keys directly from SQLite.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+          <div class="font-bold text-blue-800 mb-1">Value-Overlap Relationship Matcher</div>
+          <p class="text-slate-600">Discovers unindexed JOIN links by checking distinct value overlaps (≥ 80%).</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+          <div class="font-bold text-blue-800 mb-1">Business Knowledge RAG</div>
+          <p class="text-slate-600">Scores & attaches business rules, KPI formulas, and metric descriptions.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow Down -->
+    <div class="arrow-connector">↓</div>
+
+    <!-- Phase 2: LLM Prompt Synthesis & Generation -->
+    <div class="phase-card border-2 border-purple-300 bg-gradient-to-r from-purple-50/70 to-indigo-50/70 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-bold text-sm flex items-center justify-center">2</span>
+          <h2 class="text-base font-bold text-purple-900">Phase 2: Schema-Aware Prompt Synthesis & Multi-LLM Generation</h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 bg-purple-100 text-purple-800 rounded-lg font-medium border border-purple-200">Generation Stage</span>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-sm">
+          <div class="font-bold text-purple-800 mb-1">LLM Schema Trimming</div>
+          <p class="text-slate-600">Filters large schemas down to only query-relevant tables before prompting.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-sm">
+          <div class="font-bold text-purple-800 mb-1">Prompt Construction Engine</div>
+          <p class="text-slate-600">Injects schema DDL, discovered relationships, query history, and business rules.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-purple-100 shadow-sm">
+          <div class="font-bold text-purple-800 mb-1">Primary & Fallback Ollama Models</div>
+          <p class="text-slate-600">Executes primary model (<code class="bg-purple-50 px-1 rounded text-purple-700">phi3</code>) with fallback to <code class="bg-purple-50 px-1 rounded text-purple-700">llama3</code> / <code class="bg-purple-50 px-1 rounded text-purple-700">qwen2</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow Down -->
+    <div class="arrow-connector">↓</div>
+
+    <!-- Phase 3 & 4: Dual Validation & Confidence Scoring -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      
+      <!-- Phase 3 -->
+      <div class="phase-card border-2 border-rose-300 bg-gradient-to-r from-rose-50/70 to-pink-50/70 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center">3</span>
+            <h2 class="text-sm font-bold text-rose-900">Phase 3: Dual-Pass Safety & Structural Validation</h2>
+          </div>
+          <span class="text-xs px-2 py-0.5 bg-rose-100 text-rose-800 rounded font-medium border border-rose-200">Validation Pass</span>
+        </div>
+        
+        <div class="space-y-2 text-xs">
+          <div class="bg-white p-2.5 rounded-lg border border-rose-100 shadow-sm">
+            <span class="font-semibold text-rose-800">Pass 1 - Dangerous Pattern Blocking:</span>
+            <p class="text-slate-600 text-xs mt-0.5">Blocks non-SELECT statements, DROP, DELETE without WHERE, TRUNCATE, ALTER, INSERT, UPDATE.</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-rose-100 shadow-sm">
+            <span class="font-semibold text-rose-800">Pass 2 - Structural JOIN Verification:</span>
+            <p class="text-slate-600 text-xs mt-0.5">Validates JOIN ON clauses against active foreign keys and discovered relationships.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-card border-2 border-amber-300 bg-gradient-to-r from-amber-50/70 to-yellow-50/70 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">4</span>
+            <h2 class="text-sm font-bold text-amber-900">Phase 4: Dynamic Confidence Scoring Engine</h2>
+          </div>
+          <span class="text-xs px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-medium border border-amber-200">Scoring Engine</span>
+        </div>
+        
+        <div class="bg-white p-3 rounded-lg border border-amber-100 shadow-sm space-y-2 text-xs">
+          <div class="flex justify-between items-center border-b pb-1">
+            <span class="text-slate-600">Base Confidence Score</span>
+            <span class="font-bold text-emerald-700">100%</span>
+          </div>
+          <div class="flex justify-between items-center border-b pb-1">
+            <span class="text-slate-600">Safety / Syntax Violation Penalty</span>
+            <span class="font-bold text-rose-600">-50%</span>
+          </div>
+          <div class="flex justify-between items-center border-b pb-1">
+            <span class="text-slate-600">Structural Warning Penalty</span>
+            <span class="font-bold text-amber-600">-10% / warning</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-600">Multi-Model Output Agreement</span>
+            <span class="font-bold text-blue-600">+5% Bonus</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Arrow Down -->
+    <div class="arrow-connector">↓</div>
+
+    <!-- Phase 5: Execution & Data Profiling -->
+    <div class="phase-card border-2 border-emerald-300 bg-gradient-to-r from-emerald-50/70 to-teal-50/70 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center">5</span>
+          <h2 class="text-base font-bold text-emerald-900">Phase 5: Execution, Automated Profiling & Visual Presentation</h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-lg font-medium border border-emerald-200">Presentation Stage</span>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-sm">
+          <div class="font-bold text-emerald-800 mb-1">SQLite Execution</div>
+          <p class="text-slate-600">Executes SQL safely against <code class="bg-emerald-50 text-emerald-700 px-1 rounded">enterprise.db</code> and captures Pandas DataFrames.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-sm">
+          <div class="font-bold text-emerald-800 mb-1">Local SQL Explainer</div>
+          <p class="text-slate-600">Translates executed SQL queries into human-readable plain-English steps.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-sm">
+          <div class="font-bold text-emerald-800 mb-1">Data Profiler & Insights</div>
+          <p class="text-slate-600">Classifies columns (Metric, Dimension, Date, ID), computes key aggregates & trends.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-emerald-100 shadow-sm">
+          <div class="font-bold text-emerald-800 mb-1">Plotly Chart Generator</div>
+          <p class="text-slate-600">Renders Line, Bar, Scatter, Pie, or Histogram charts with intelligent axis defaults.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow Down -->
+    <div class="arrow-connector">↓</div>
+
+    <!-- Phase 6: Feedback & Schema Sync Loop -->
+    <div class="phase-card border-2 border-indigo-300 bg-gradient-to-r from-indigo-50/70 to-violet-50/70 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">6</span>
+          <h2 class="text-base font-bold text-indigo-900">Phase 6: Continuous Feedback & Dynamic Schema Sync</h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 bg-indigo-100 text-indigo-800 rounded-lg font-medium border border-indigo-200">Feedback Loop</span>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+          <div class="font-bold text-indigo-800 mb-1">Query Memory Buffer</div>
+          <p class="text-slate-600">Logs successful queries, generated SQL, confidence, and models used into <code class="bg-indigo-50 px-1 rounded text-indigo-700">query_memory.json</code> for follow-up prompts.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+          <div class="font-bold text-indigo-800 mb-1">Dynamic Database Ingestion Sync</div>
+          <p class="text-slate-600">Upon CSV/Excel file upload, dynamically infers types, creates new SQLite tables, and triggers an instant schema cache update.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function downloadHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Proposed_Approach_Diagram.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

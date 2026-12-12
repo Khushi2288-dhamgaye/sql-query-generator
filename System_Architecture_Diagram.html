@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enterprise Text-to-SQL System Architecture Diagram</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .arch-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      transition: all 0.2s ease-in-out;
+    }
+    .arch-card:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="p-6">
+  <div class="max-w-6xl mx-auto space-y-6">
+    
+    <!-- Title & Download Toolbar Header -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-200">System Architecture Blueprint</span>
+        <h1 class="text-2xl font-bold text-slate-800 mt-1">Enterprise Local Text-to-SQL System Architecture</h1>
+        <p class="text-sm text-slate-600">Full System Design: Streamlit UI ➔ Data & Memory ➔ Ollama Multi-LLM ➔ Dual Guardrails ➔ Execution & Analytics Engine</p>
+      </div>
+      
+      <!-- Download Controls -->
+      <div class="flex items-center gap-3 no-print">
+        <button onclick="downloadHTML()" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Download HTML
+        </button>
+        <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white font-semibold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Save as PDF / Print
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. Top Layer: Streamlit UI -->
+    <div class="arch-card border-2 border-sky-300 bg-gradient-to-r from-sky-50 to-blue-50 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="p-2 bg-sky-600 text-white rounded-lg font-bold text-xs">UI</span>
+          <h2 class="text-base font-bold text-sky-900">1. Streamlit User Interface & File Upload Engine</h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 bg-sky-100 text-sky-800 rounded-lg font-medium border border-sky-200">Frontend Component</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-sky-100 shadow-sm">
+          <b class="text-sky-800 block mb-1">Natural Language Query Box</b>
+          <p class="text-slate-600">User text prompt input area with example query templates.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-sky-100 shadow-sm">
+          <b class="text-sky-800 block mb-1">Dynamic File Uploader</b>
+          <p class="text-slate-600">CSV & Excel drag-and-drop file ingestion handler.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-sky-100 shadow-sm">
+          <b class="text-sky-800 block mb-1">Mode Switcher & Status Dashboard</b>
+          <p class="text-slate-600">Toggles Fast, Single, and Full Validation modes & displays Ollama status.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Middle Layer: Data/Memory, Multi-LLM Engine, Safety Layer -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      
+      <!-- Subsystem A: Data & Memory -->
+      <div class="arch-card border-2 border-purple-300 bg-gradient-to-b from-purple-50 to-indigo-50 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-purple-200 pb-2">
+          <h3 class="font-bold text-purple-900 text-sm">🗄️ Data & Memory Subsystem</h3>
+          <span class="text-[10px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-mono">Storage</span>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-purple-100 shadow-sm text-xs space-y-1">
+          <b class="text-purple-800 block">SQLite enterprise.db</b>
+          <p class="text-slate-500 text-[11px]">Tables: <code class="text-purple-700 bg-purple-50 px-1 rounded">employees</code>, <code class="text-purple-700 bg-purple-50 px-1 rounded">departments</code>, <code class="text-purple-700 bg-purple-50 px-1 rounded">products</code>, <code class="text-purple-700 bg-purple-50 px-1 rounded">sales</code>, <code class="text-purple-700 bg-purple-50 px-1 rounded">customers</code>, <code class="text-purple-700 bg-purple-50 px-1 rounded">projects</code>, plus dynamic uploaded tables.</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-purple-100 shadow-sm text-xs space-y-1">
+          <b class="text-purple-800 block">JSON Memory Stores</b>
+          <p class="text-slate-500 text-[11px]">• <code class="text-purple-700">query_memory.json</code> (200 query history log)<br>• <code class="text-purple-700">schema_cache.json</code> (Cached DDL & FK joins)<br>• <code class="text-purple-700">business_knowledge.json</code> (KPI rules)</p>
+        </div>
+      </div>
+
+      <!-- Subsystem B: Multi-LLM Engine -->
+      <div class="arch-card border-2 border-emerald-300 bg-gradient-to-b from-emerald-50 to-teal-50 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+          <h3 class="font-bold text-emerald-900 text-sm">🤖 Local Multi-LLM Engine</h3>
+          <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono">Ollama API</span>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-emerald-100 shadow-sm text-xs space-y-1">
+          <b class="text-emerald-800 block">Ollama REST Interface</b>
+          <p class="text-slate-500 text-[11px]">Local endpoint running at <code class="bg-emerald-50 text-emerald-700 px-1 rounded">http://127.0.0.1:11434</code> with zero external API calls.</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-emerald-100 shadow-sm text-xs space-y-1">
+          <b class="text-emerald-800 block">Model Registry & Fallbacks</b>
+          <p class="text-slate-500 text-[11px]">• Primary: <code class="text-emerald-700 font-bold">phi3</code> / <code class="text-emerald-700 font-bold">mistral</code><br>• Fallbacks: <code class="text-emerald-700">llama3</code>, <code class="text-emerald-700">qwen2</code></p>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-emerald-100 shadow-sm text-xs space-y-1">
+          <b class="text-emerald-800 block">Schema-Aware Prompt Synthesizer</b>
+          <p class="text-slate-500 text-[11px]">Constructs SQL prompts with trimmed schema, business knowledge, and history context.</p>
+        </div>
+      </div>
+
+      <!-- Subsystem C: Safety & Validation -->
+      <div class="arch-card border-2 border-rose-300 bg-gradient-to-b from-rose-50 to-pink-50 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-rose-200 pb-2">
+          <h3 class="font-bold text-rose-900 text-sm">🛡️ Safety & Validation Layer</h3>
+          <span class="text-[10px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded font-mono">Guardrails</span>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-rose-100 shadow-sm text-xs space-y-1">
+          <b class="text-rose-800 block">Regex Dangerous Pattern Guard</b>
+          <p class="text-slate-500 text-[11px]">Blocks <code class="text-rose-700 font-mono">DROP</code>, <code class="text-rose-700 font-mono">DELETE</code>, <code class="text-rose-700 font-mono">ALTER</code>, <code class="text-rose-700 font-mono">TRUNCATE</code>, <code class="text-rose-700 font-mono">INSERT</code>, multi-statement queries.</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-rose-100 shadow-sm text-xs space-y-1">
+          <b class="text-rose-800 block">Structural JOIN Validator</b>
+          <p class="text-slate-500 text-[11px]">Ensures JOIN ON clauses match discovered FKs and distinct value overlap pairs.</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-lg border border-rose-100 shadow-sm text-xs space-y-1">
+          <b class="text-rose-800 block">Confidence Scoring (0 - 100%)</b>
+          <p class="text-slate-500 text-[11px]">Calculates query reliability score based on safety errors, warnings, and model agreement.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. Bottom Layer: Execution & Analytics Engine -->
+    <div class="arch-card border-2 border-indigo-300 bg-gradient-to-r from-indigo-50 to-purple-50 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="p-2 bg-indigo-600 text-white rounded-lg font-bold text-xs">Analytics</span>
+          <h2 class="text-base font-bold text-indigo-900">3. Execution, Data Profiling & Visualization Engine</h2>
+        </div>
+        <span class="text-xs px-2.5 py-1 bg-indigo-100 text-indigo-800 rounded-lg font-medium border border-indigo-200">Execution Output</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+          <b class="text-indigo-800 block mb-1">SQLite Engine</b>
+          <p class="text-slate-600">Executes validated SELECT statements against SQLite database.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+          <b class="text-indigo-800 block mb-1">Local SQL Explainer</b>
+          <p class="text-slate-600">Translates complex SQL into clean plain-English steps.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+          <b class="text-indigo-800 block mb-1">Automated Data Profiler</b>
+          <p class="text-slate-600">Classifies columns (Metric, Dimension, Date, ID), computes sums, averages & trends.</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-indigo-100 shadow-sm">
+          <b class="text-indigo-800 block mb-1">Plotly Chart Generator</b>
+          <p class="text-slate-600">Generates Line, Bar, Scatter, Pie, or Histogram charts dynamically.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function downloadHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "System_Architecture_Diagram.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
